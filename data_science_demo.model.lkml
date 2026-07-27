@@ -21,3 +21,11 @@ include: "/views/*.view.lkml"                # include all views in the views/ f
 # }
 
 explore: customer_summary {}
+
+explore: customer_info {}
+
+explore: kill_switch {}
+
+explore: order_items {}
+
+explore: tip_broadcast {}

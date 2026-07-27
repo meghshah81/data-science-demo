@@ -1,4 +1,5 @@
 view: customer_summary {
+  label: "CS v2"
   derived_table:
   {
     sql:  SELECT * FROM
@@ -10,7 +11,7 @@ view: customer_summary {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.created_at ;;
   }
-  dimension: customer_id {
+  dimension: cid {
     type: string
     sql: ${TABLE}.customer_id ;;
   }
@@ -28,4 +29,32 @@ view: customer_summary {
   measure: count {
     type: count
   }
+
+  dimension: customer_id {
+    type: string
+    sql: ${TABLE}.customer_id ;;
+    action: {
+      label: "Cust Id?"
+      url: "https://looker-writeback-new-936961900005.us-central1.run.app"
+
+      param: {
+        name: "customer_id"
+        value: "{{ value }}"
+      }
+      form_param: {
+        name: "annotation"
+        type: select
+        label: "Cust Id?"
+        default: "No"
+        description: "Update ID?"
+        option: {
+          name: "No"
+        }
+        option: {
+          name: "Yes"
+        }
+      }
+    }
+  }
+
 }
