@@ -9,7 +9,7 @@ view: kill_switch {
   dimension: ai_insights {
     label: "AI Insights Disabled"
     type: string
-    sql: ${TABLE}.ai_insights_disabled ;;
+    sql: ${TABLE}.ai_insights_disable ;;
   }
   dimension: chatbot_disabled {
     label: "Chat Bot Disabled"
