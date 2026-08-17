@@ -20,6 +20,7 @@ include: "/views/*.view.lkml"                # include all views in the views/ f
 #   }
 # }
 
+include: "/dashboard/super_store_insights.dashboard.lookml"
 explore: customer_summary {}
 
 explore: customer_info {}
@@ -29,3 +30,5 @@ explore: kill_switch {}
 explore: order_items {}
 
 explore: tip_broadcast {}
+
+explore: sample_super_store {}
