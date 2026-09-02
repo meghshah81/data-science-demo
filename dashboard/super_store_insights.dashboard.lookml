@@ -1,75 +1,266 @@
-# - dashboard: super_store_insights
-#   title: Super Store Insights
-#   layout: newspaper
-#   preferred_viewer: dashboards-next
+---
+- dashboard: super_store_insights
+  title: Super Store Insights
+  preferred_viewer: dashboards-next
+  description: ''
+  theme_name: ''
+  layout_granularity: granular
+  layout: newspaper
+  tabs:
+  - name: ''
+    label: ''
+  elements:
+  - title: Super Store Insights
+    name: super_store_insights
+    type: text
+    body_text: "Super Store Insights"
+    row: 1
+    col: 3
+    width: 67
+    height: 4
 
-#   elements:
-#   - name: super_store_insights
-#     title: Super Store Insights
-#     type: text
-#     row: 0
-#     col: 0
-#     width: 11
-#     height: 1
-#     body_text: "Super Store Insights"
+  - title: Sales By Region
+    name: donutchart_ae7cd9b0
+    model: data_science_demo
+    explore: sample_super_store
+    type: looker_pie
+    fields: [sample_super_store.region, sample_super_store.sales]
+    sorts: [sample_super_store.sales desc 0]
+    limit: 500
+    column_limit: 50
+    query_timezone: America/Chicago
+    value_labels: legend
+    label_type: labPer
+    inner_radius: 70
+    custom_color_enabled: true
+    show_single_value_title: true
+    show_comparison: false
+    comparison_type: value
+    comparison_reverse_colors: false
+    show_comparison_label: true
+    enable_conditional_formatting: false
+    conditional_formatting_include_totals: false
+    conditional_formatting_include_nulls: false
+    smart_single_value_size: true
+    x_axis_gridlines: false
+    y_axis_gridlines: true
+    show_view_names: false
+    show_y_axis_labels: true
+    show_y_axis_ticks: true
+    y_axis_tick_density: default
+    y_axis_tick_density_custom: 5
+    show_x_axis_label: true
+    show_x_axis_ticks: true
+    y_axis_scale_mode: linear
+    x_axis_reversed: false
+    y_axis_reversed: false
+    plot_size_by_field: false
+    trellis: ''
+    stacking: ''
+    limit_displayed_rows: false
+    legend_position: center
+    point_style: none
+    show_value_labels: false
+    label_density: 25
+    x_axis_scale: auto
+    y_axis_combined: true
+    ordering: none
+    show_null_labels: false
+    show_totals_labels: false
+    show_silhouette: false
+    totals_color: "#808080"
+    hidden_pivots: {}
+    defaults_version: 1
+    show_chart_component: false
+    listen: {}
+    # note: Looker has no native donut; mapped to pie
+    row: 4
+    col: 36
+    width: 24
+    height: 9
 
-#   - name: donutchart_ae7cd9b0
-#     title: Sum Sales By Region
-#     type: looker_pie
-#     row: 2
-#     col: 6
-#     width: 4
-#     height: 4
-#     model: data_science_demo
-#     explore: sample_superstore
-#     dimensions:
-#       - sample_superstore.region
-#     measures:
-#       - sample_superstore.sum_sales
-#     sorts:
-#       - sample_superstore.sum_sales desc
-#     # note: Looker has no native donut; mapped to pie
+  - title: Sales
+    name: cardvisual_70bd77a7
+    model: data_science_demo
+    explore: sample_super_store
+    type: single_value
+    fields: [sample_super_store.sales]
+    limit: 500
+    column_limit: 50
+    query_timezone: America/Chicago
+    custom_color_enabled: true
+    show_single_value_title: true
+    show_comparison: false
+    comparison_type: value
+    comparison_reverse_colors: false
+    show_comparison_label: true
+    enable_conditional_formatting: false
+    conditional_formatting_include_totals: false
+    conditional_formatting_include_nulls: false
+    smart_single_value_size: true
+    single_value_title: Sales
+    value_labels: legend
+    label_type: labPer
+    inner_radius: 70
+    x_axis_gridlines: false
+    y_axis_gridlines: true
+    show_view_names: false
+    show_y_axis_labels: true
+    show_y_axis_ticks: true
+    y_axis_tick_density: default
+    y_axis_tick_density_custom: 5
+    show_x_axis_label: true
+    show_x_axis_ticks: true
+    y_axis_scale_mode: linear
+    x_axis_reversed: false
+    y_axis_reversed: false
+    plot_size_by_field: false
+    trellis: ''
+    stacking: ''
+    limit_displayed_rows: false
+    legend_position: center
+    point_style: none
+    show_value_labels: false
+    label_density: 25
+    x_axis_scale: auto
+    y_axis_combined: true
+    ordering: none
+    show_null_labels: false
+    show_totals_labels: false
+    show_silhouette: false
+    totals_color: "#808080"
+    defaults_version: 1
+    show_chart_component: false
+    listen: {}
+    row: 5
+    col: 15
+    width: 13
+    height: 6
 
-#   - name: cardvisual_70bd77a7
-#     title: Sum Sales
-#     type: single_value
-#     row: 3
-#     col: 3
-#     width: 2
-#     height: 3
-#     model: data_science_demo
-#     explore: sample_superstore
-#     measures:
-#       - sample_superstore.sum_sales
-#     sorts:
-#       - sample_superstore.sum_sales desc
+  - title: Sales By Category
+    name: columnchart_9b3dd4a2
+    model: data_science_demo
+    explore: sample_super_store
+    type: looker_column
+    fields: [sample_super_store.category, sample_super_store.sales]
+    sorts: [sample_super_store.sales desc 0]
+    limit: 500
+    column_limit: 50
+    query_timezone: America/Chicago
+    x_axis_gridlines: false
+    y_axis_gridlines: true
+    show_view_names: false
+    show_y_axis_labels: true
+    show_y_axis_ticks: true
+    y_axis_tick_density: default
+    y_axis_tick_density_custom: 5
+    show_x_axis_label: true
+    show_x_axis_ticks: true
+    y_axis_scale_mode: linear
+    x_axis_reversed: false
+    y_axis_reversed: false
+    plot_size_by_field: false
+    trellis: ''
+    stacking: ''
+    limit_displayed_rows: false
+    legend_position: center
+    point_style: none
+    show_value_labels: false
+    label_density: 25
+    x_axis_scale: auto
+    y_axis_combined: true
+    ordering: none
+    show_null_labels: false
+    show_totals_labels: false
+    show_silhouette: false
+    totals_color: "#808080"
+    custom_color_enabled: true
+    show_single_value_title: true
+    show_comparison: false
+    comparison_type: value
+    comparison_reverse_colors: false
+    show_comparison_label: true
+    enable_conditional_formatting: false
+    conditional_formatting_include_totals: false
+    conditional_formatting_include_nulls: false
+    smart_single_value_size: true
+    value_labels: legend
+    label_type: labPer
+    inner_radius: 70
+    hidden_pivots: {}
+    defaults_version: 1
+    show_chart_component: false
+    listen: {}
+    row: 13
+    col: 3
+    width: 24
+    height: 11
 
-#   - name: columnchart_9b3dd4a2
-#     title: Sum Sales By Category
-#     type: looker_column
-#     row: 6
-#     col: 0
-#     width: 4
-#     height: 5
-#     model: data_science_demo
-#     explore: sample_superstore
-#     dimensions:
-#       - sample_superstore.category
-#     measures:
-#       - sample_superstore.sum_sales
-#     sorts:
-#       - sample_superstore.sum_sales desc
-
-#   - name: tableex_8c43c707
-#     title: Sum Sales By City
-#     type: looker_grid
-#     row: 7
-#     col: 6
-#     width: 4
-#     height: 5
-#     model: data_science_demo
-#     explore: sample_superstore
-#     fields:
-#       - sample_superstore.city
-#       - sample_superstore.country
-#       - sample_superstore.sum_sales
+  - title: Sales By City
+    name: tableex_8c43c707
+    model: data_science_demo
+    explore: sample_super_store
+    type: looker_grid
+    fields: [sample_super_store.city, sample_super_store.country, sample_super_store.sales]
+    limit: 500
+    column_limit: 50
+    query_timezone: America/Chicago
+    show_view_names: false
+    show_row_numbers: true
+    transpose: false
+    truncate_text: true
+    hide_totals: false
+    hide_row_totals: false
+    size_to_fit: true
+    table_theme: white
+    enable_conditional_formatting: false
+    header_text_alignment: left
+    header_font_size: 12
+    rows_font_size: 12
+    conditional_formatting_include_totals: false
+    conditional_formatting_include_nulls: false
+    hidden_fields: []
+    x_axis_gridlines: false
+    y_axis_gridlines: true
+    show_y_axis_labels: true
+    show_y_axis_ticks: true
+    y_axis_tick_density: default
+    y_axis_tick_density_custom: 5
+    show_x_axis_label: true
+    show_x_axis_ticks: true
+    y_axis_scale_mode: linear
+    x_axis_reversed: false
+    y_axis_reversed: false
+    plot_size_by_field: false
+    trellis: ''
+    stacking: ''
+    limit_displayed_rows: false
+    legend_position: center
+    point_style: none
+    show_value_labels: false
+    label_density: 25
+    x_axis_scale: auto
+    y_axis_combined: true
+    ordering: none
+    show_null_labels: false
+    show_totals_labels: false
+    show_silhouette: false
+    totals_color: "#808080"
+    custom_color_enabled: true
+    show_single_value_title: true
+    show_comparison: false
+    comparison_type: value
+    comparison_reverse_colors: false
+    show_comparison_label: true
+    smart_single_value_size: true
+    value_labels: legend
+    label_type: labPer
+    inner_radius: 70
+    hidden_pivots: {}
+    defaults_version: 1
+    show_chart_component: false
+    listen: {}
+    row: 14
+    col: 34
+    width: 24
+    height: 10

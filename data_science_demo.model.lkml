@@ -1,6 +1,12 @@
 connection: "66-data-science-demo"
 include: "/views/customer_summary.view.lkml"
 
+include: "/views/customer.view.lkml"
+include: "/views/purchase.view.lkml"
+
+include: "/dashboard/customer_purchase_report.dashboard.lookml"
+
+
 include: "/views/*.view.lkml"                # include all views in the views/ folder in this project
 # include: "/**/*.view.lkml"                 # include all views in this project
 # include: "my_dashboard.dashboard.lookml"   # include a LookML dashboard called my_dashboard
@@ -32,3 +38,16 @@ explore: order_items {}
 explore: tip_broadcast {}
 
 explore: sample_super_store {}
+
+
+
+explore: purchase {
+  # PBI relationship: AutoDetected_d1612a2d-55f6-41cb-ad8c-e6131f9c623b
+  # PBI crossFilteringBehavior: bothDirections — review filter direction in Looker
+  join: customer {
+    relationship: many_to_one
+    type: left_outer
+    sql_on: ${purchase.customerid} = ${customer.customerid} ;;
+  }
+
+}
