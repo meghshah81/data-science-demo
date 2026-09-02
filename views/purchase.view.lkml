@@ -30,6 +30,7 @@ view: purchase {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.PurchaseDate ;;
+    convert_tz: no
   }
 
   dimension: productname {

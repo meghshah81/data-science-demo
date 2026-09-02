@@ -62,6 +62,7 @@ view: customer {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}.SignupDate ;;
+    convert_tz: no
   }
   # Data test support — compare row count to distinct primary key
   measure: count {
